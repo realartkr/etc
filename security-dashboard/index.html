@@ -150,6 +150,7 @@ a { color: inherit; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .wrap { max-width: 1260px; margin: 0 auto; }
 .num { font-variant-numeric: tabular-nums; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* ---------- GNB ---------- */
 .gnb { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--header-bg); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); }
@@ -158,7 +159,7 @@ a { color: inherit; }
 .brand svg { width: 34px; height: 34px; }
 .brand-name { font-size: 24px; font-weight: 800; letter-spacing: -0.045em; color: var(--ink); }
 .brand-name b { color: var(--accent); font-weight: 800; }
-.nav { display: flex; gap: 40px; margin-left: 48px; }
+.nav { display: flex; gap: 34px; margin-left: 44px; }
 .nav a { font-size: 17px; font-weight: 500; text-decoration: none; color: var(--ink); white-space: nowrap; }
 .nav a:hover { color: var(--accent-ink); }
 .gnb-right { margin-left: auto; display: flex; align-items: center; gap: 14px; position: relative; }
@@ -338,6 +339,77 @@ a { color: inherit; }
 .rk-spark .ar { fill: var(--ink-4); fill-opacity: 0.1; }
 .rk-spark .end { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
 
+/* 일일 보안점검 */
+.file-btn { height: 42px; padding: 0 18px; border-radius: 21px; border: 1px solid var(--line-2); background: var(--surface); font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; white-space: nowrap; }
+.file-btn:hover { border-color: var(--ink-3); }
+.file-btn svg { width: 16px; height: 16px; }
+.ck { position: relative; display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); grid-template-areas: "cal day" "freq day"; }
+.ck-cal { grid-area: cal; padding: 28px 30px 24px; min-width: 0; }
+.ck-freq { grid-area: freq; padding: 24px 30px 28px; border-top: 1px solid var(--line); min-width: 0; }
+.ck-day { grid-area: day; padding: 28px 30px; border-left: 1px solid var(--line); min-width: 0; }
+.cal-top { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; }
+.cal-nav { display: flex; align-items: center; gap: 10px; }
+.cal-nav strong { font-size: 18px; font-weight: 700; letter-spacing: -0.03em; min-width: 7.2em; text-align: center; }
+.cal-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--ink-3); }
+.lg { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; border: 1px solid transparent; }
+.lg.ok { background: var(--chip-g-bg); border-color: var(--chip-g-line); }
+.lg.bad { background: var(--chip-r-bg); border-color: var(--chip-r-line); }
+.lg.part { background: var(--chip-y-bg); border-color: var(--chip-y-line); }
+.lg.miss { border: 1px dashed var(--ink-4); }
+.ck-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 18px; }
+.ck-stat { background: var(--bg-soft); border-radius: 12px; padding: 11px 14px; }
+.ck-stat span { display: block; font-size: 12px; color: var(--ink-3); }
+.ck-stat b { font-size: 20px; font-weight: 800; letter-spacing: -0.03em; }
+.ck-stat b small { font-size: 13px; font-weight: 600; color: var(--ink-3); margin-left: 2px; letter-spacing: 0; }
+.cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-top: 18px; }
+.cal .wd { font-size: 12px; color: var(--ink-3); text-align: center; }
+.cal .wd.sun { color: var(--bad-ink); }
+.cd { height: 60px; border: 1px solid transparent; border-radius: 12px; background: none; padding: 7px 8px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; text-align: left; font-size: 13px; cursor: pointer; min-width: 0; }
+.cd .n { font-weight: 600; font-variant-numeric: tabular-nums; }
+.cd .m { font-size: 11px; font-weight: 700; display: inline-flex; gap: 3px; white-space: nowrap; }
+.cd.ok { background: var(--chip-g-bg); color: var(--chip-g-ink); }
+.cd.bad { background: var(--chip-r-bg); color: var(--chip-r-ink); }
+.cd.part { background: var(--chip-y-bg); color: var(--chip-y-ink); }
+.cd.miss { border: 1px dashed var(--ink-4); color: var(--ink-3); }
+.cd.off, .cd.future { color: var(--ink-4); cursor: default; }
+.cd.future { opacity: 0.55; }
+.cd.blank { visibility: hidden; }
+.cd:not(.off):not(.future):hover { filter: brightness(0.97); }
+.cd[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--ink); }
+.ck-day-top { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap; }
+.ck-insp { font-size: 13px; color: var(--ink-3); }
+.ck-verdict { display: flex; align-items: center; gap: 14px; margin-top: 16px; padding: 16px 18px; border-radius: 16px; background: var(--v-bg); }
+.ck-verdict svg { width: 42px; height: 42px; flex: none; }
+.ck-verdict .vb { font-size: 22px; font-weight: 800; letter-spacing: -0.04em; color: var(--v-ink); line-height: 1.25; }
+.ck-verdict .vs { font-size: 13px; color: var(--ink-2); }
+.ck-verdict.ok { --v-bg: var(--chip-g-bg); --v-ink: var(--chip-g-ink); }
+.ck-verdict.bad { --v-bg: var(--chip-r-bg); --v-ink: var(--chip-r-ink); }
+.ck-verdict.part { --v-bg: var(--chip-y-bg); --v-ink: var(--chip-y-ink); }
+.ck-verdict.none { --v-bg: var(--bg-soft); --v-ink: var(--ink-2); }
+.ck-list { list-style: none; margin: 18px 0 0; padding: 0; }
+.ck-list .cat { font-size: 12px; font-weight: 700; color: var(--ink-3); margin: 14px 0 2px; }
+.ck-list .cat:first-child { margin-top: 0; }
+.ck-row { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; align-items: start; padding: 5px 0; font-size: 14px; }
+.ck-row .mk { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 800; margin-top: 1px; }
+.ck-row.ok .mk { background: var(--chip-g-bg); color: var(--chip-g-ink); }
+.ck-row.bad .mk { background: var(--accent); color: var(--on-accent); }
+.ck-row.none .mk { border: 1px dashed var(--ink-4); color: var(--ink-3); }
+.ck-row.none .it { color: var(--ink-3); }
+.ck-row.bad .it { font-weight: 700; }
+.ck-memo { margin: 5px 0 2px; font-size: 13px; line-height: 1.45; color: var(--chip-r-ink); background: var(--chip-r-bg); border-radius: 8px; padding: 6px 10px; }
+.freq-row { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.freq-row:last-child { border-bottom: 0; }
+.freq-row .fn { min-width: 0; overflow-wrap: anywhere; }
+.freq-row .fm { height: 8px; border-radius: 4px; background: var(--chip-r-bg); }
+.freq-row .fm i { display: block; height: 100%; border-radius: 4px; background: var(--accent); }
+.freq-row .fc { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.freq-row .fc small { font-weight: 400; color: var(--ink-3); margin-left: 6px; font-size: 12px; }
+.ck.drag::after { content: "여기에 놓으면 바로 읽어요"; position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; border: 2px dashed var(--accent); border-radius: 24px; background: var(--header-bg); color: var(--accent-ink); font-size: 18px; font-weight: 700; }
+.ck-note { font-size: 13px; color: var(--ink-3); margin: 12px 4px 0; }
+.ck-note b { color: var(--ink-2); font-weight: 600; }
+.ck-note .warn { color: var(--bad-ink); }
+.ck-empty { font-size: 14px; color: var(--ink-3); margin-top: 10px; }
+
 /* 공지 띠 */
 .notice { margin-top: 84px; min-height: 60px; background: var(--strip-bg); border-radius: 4px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 12px; padding: 14px 20px; font-size: 18px; text-align: center; }
 .notice .n-tag { font-size: 13px; font-weight: 700; color: var(--surface); background: var(--strip-ink); border-radius: 12px; padding: 3px 10px; }
@@ -410,6 +482,8 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
   .trend-side { border-left: 0; border-top: 1px solid var(--line); }
   .bottom { grid-template-columns: minmax(0, 1fr); }
   .rank-card { flex-basis: calc((100% - 36px) / 2); }
+  .ck { grid-template-columns: minmax(0, 1fr); grid-template-areas: "cal" "day" "freq"; }
+  .ck-day { border-left: 0; border-top: 1px solid var(--line); }
 }
 @media (max-width: 759px) {
   html { scroll-padding-top: 120px; }
@@ -451,6 +525,14 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
   .todo .bubble { left: 86px; top: 38px; }
   .todo .t1, .todo .t2 { font-size: 20px; }
   .issue-card { padding: 28px 24px; }
+  .ck-cal, .ck-day, .ck-freq { padding: 22px 16px; }
+  #checkTitle span { display: block; margin: 4px 0 0; }
+  .ck-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cal { gap: 4px; }
+  .cd { height: 46px; padding: 5px 6px; border-radius: 10px; font-size: 12px; }
+  .cd .m .t { display: none; }
+  .freq-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .freq-row .fm { grid-column: 1 / -1; grid-row: 2; }
   dialog.sheet { border-radius: 28px; }
   .sheet-body { padding: 30px 20px 18px; }
   .sheet-body h2 { font-size: 22px; }
@@ -486,6 +568,7 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
       <a href="#top">오늘 요약</a>
       <a href="#trend">탐지 추이</a>
       <a href="#ranking">유형 랭킹</a>
+      <a href="#check">일일 점검</a>
       <a href="#issues">주요 이슈</a>
     </nav>
     <div class="gnb-right">
@@ -501,6 +584,7 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
     <a href="#top">오늘 요약</a>
     <a href="#trend">탐지 추이</a>
     <a href="#ranking">유형 랭킹</a>
+    <a href="#check">일일 점검</a>
     <a href="#issues">주요 이슈</a>
   </nav>
 </header>
@@ -533,10 +617,10 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
         <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4c9.4 0 17 6.3 17 14.2S29.4 32.4 20 32.4c-1.7 0-3.3-.2-4.8-.6L8 36l1.3-6.6C5.4 26.8 3 22.7 3 18.2 3 10.3 10.6 4 20 4z" fill="url(#g-kt)"/><path d="M13 15.5h14M13 21h9" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
         <span>주요 이슈</span>
       </a>
-      <button type="button" data-open="raw">
-        <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="6" width="32" height="28" rx="6" fill="url(#g-kt)"/><path d="M4 15h32M15 15v19M4 24.5h32" stroke="#fff" stroke-width="2.4"/></svg>
-        <span>원본 데이터</span>
-      </button>
+      <a href="#check">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="5" width="28" height="33" rx="7" fill="url(#g-kt)"/><rect x="13" y="2" width="14" height="7" rx="3.5" fill="#c8121a"/><path d="M13 21.5l4.8 4.8 9-9.6" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>일일 점검</span>
+      </a>
     </nav>
 
     <aside class="panel" aria-labelledby="panelTitle">
@@ -591,6 +675,34 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
       </div>
     </div>
     <div class="rank-scroll" id="rankScroll" role="list"></div>
+  </section>
+
+  <section class="sec" id="check" aria-labelledby="checkTitle">
+    <div class="sec-head">
+      <h2 id="checkTitle">일일 보안점검<span id="ckSrc"></span></h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="file-btn" type="button" id="ckReset" hidden>샘플로 돌아가기</button>
+        <button class="file-btn" type="button" id="ckPick"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 10.5V2.5M4.8 5.6L8 2.4l3.2 3.2M2.5 10v2.2c0 .7.6 1.3 1.3 1.3h8.4c.7 0 1.3-.6 1.3-1.3V10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>내 엑셀로 확인하기</button>
+      </div>
+      <input type="file" id="ckFile" accept=".xlsx,.xlsm,.xls" hidden>
+    </div>
+    <div class="card ck" id="ckCard">
+      <div class="ck-cal">
+        <div class="cal-top">
+          <div class="cal-nav">
+            <button class="round-btn" type="button" id="calPrev" aria-label="이전 달"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <strong id="calMonth" aria-live="polite"></strong>
+            <button class="round-btn" type="button" id="calNext" aria-label="다음 달"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+          <div class="cal-legend"><span><i class="lg ok"></i>정상</span><span><i class="lg bad"></i>이상</span><span><i class="lg part"></i>일부 미점검</span><span><i class="lg miss"></i>기록 없음</span></div>
+        </div>
+        <div class="ck-stats" id="ckStats"></div>
+        <div class="cal" id="cal"></div>
+      </div>
+      <div class="ck-day" id="ckDay"></div>
+      <div class="ck-freq" id="ckFreq"></div>
+    </div>
+    <p class="ck-note" id="ckNote"></p>
   </section>
 
   <div class="notice" id="notice"></div>
@@ -776,6 +888,171 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
   }
 
   /* =========================================================
+     2-1. 일일 보안점검 엑셀
+          시트 하나 = 한 달 · 3행 D열부터 날짜(하루 3열) · 4행 = 정상 / 이상 / 비고(이상 시 작성)
+          B열 = 구분 · C열 = 점검 항목 · 셀 위치는 0부터 센 번호
+     ========================================================= */
+  const CK = { dateRow: 2, bodyRow: 4, firstCol: 3, span: 3, catCol: 1, itemCol: 2 };
+  const CK_ITEMS = [
+    ['서버', '백신 엔진 업데이트'], ['서버', '보안 패치 적용 확인'], ['서버', '서버 접근 로그 확인'], ['서버', '계정 잠금·이상 로그인 확인'],
+    ['네트워크', '방화벽 정책 변경 이력'], ['네트워크', '방화벽 차단 로그 확인'], ['네트워크', 'VPN 접속 이력 확인'],
+    ['보안 솔루션', 'EDR 에이전트 상태'], ['보안 솔루션', '메일보안 격리함 확인'], ['보안 솔루션', 'DLP 탐지 내역 확인'], ['보안 솔루션', 'WAF 차단 로그 확인'],
+    ['물리 보안', '전산실 출입 기록 확인'], ['물리 보안', 'CCTV 작동 상태'],
+    ['백업', '일일 백업 성공 여부'],
+  ];
+  const CK_NOTES = {
+    '백신 엔진 업데이트': '엔진 업데이트 실패 PC 4대, 수동 업데이트 완료',
+    '보안 패치 적용 확인': '긴급 패치 1건 미적용, 다음 날 적용 예정',
+    '계정 잠금·이상 로그인 확인': '퇴사자 계정 로그인 시도 2회, 계정 삭제',
+    '방화벽 정책 변경 이력': '승인 없는 정책 변경 1건, 원복 완료',
+    'VPN 접속 이력 확인': '해외 접속 1건, 출장자 본인 확인',
+    'EDR 에이전트 상태': '에이전트 미응답 PC 2대, 재설치',
+    'DLP 탐지 내역 확인': '대용량 외부 전송 1건, 부서 소명 받음',
+    'CCTV 작동 상태': '3번 카메라 화질 저하, 교체 요청',
+    '일일 백업 성공 여부': 'DB 백업 1건 실패, 재실행해 완료',
+  };
+  const CK_W = { 'CCTV 작동 상태': 3.4, '일일 백업 성공 여부': 2.8, 'EDR 에이전트 상태': 2.2, 'VPN 접속 이력 확인': 1.8, '보안 패치 적용 확인': 1.6 };
+  function sampleCheckSheets() {
+    const r = mulberry32(5150);
+    const last = END;
+    const forced = {
+      '2026-11-27': { 'EDR 에이전트 상태': '격리 단말 1대 오프라인. 랜섬웨어 의심 건 분석 중', '메일보안 격리함 확인': '택배 사칭 메일 격리 급증. 발신 도메인 차단 요청' },
+      '2026-11-26': { '보안 패치 적용 확인': '긴급 패치 1건 미적용. 11/27 적용 완료' },
+    };
+    const holidays = new Set(['2026-09-24', '2026-09-25', '2026-10-05', '2026-10-09']);
+    const partial = { '2026-11-13': 'CCTV 작동 상태', '2026-10-20': '전산실 출입 기록 확인' };
+    const workday = iso => { const w = dow(iso); return iso <= last && w !== 0 && w !== 6 && !holidays.has(iso); };
+    return [[2026, 9], [2026, 10], [2026, 11]].map(([y, m]) => {
+      const dim = new Date(Date.UTC(y, m, 0)).getUTCDate();
+      const isoOf = d => `${y}-${pad(m)}-${pad(d)}`;
+      const aoa = [['', `${y}년 ${m}월 일일 보안점검표`], ['', '', '', '작성: 보안관제팀'], ['', '구분', '점검 항목'], ['', '', '']];
+      for (let d = 1; d <= dim; d++) { aoa[2].push(`${m}/${d}`, '', ''); aoa[3].push('정상', '이상', '비고(이상 시 작성)'); }
+      let prevCat = '';
+      CK_ITEMS.forEach(([cat, item]) => {
+        const row = ['', cat !== prevCat ? cat : '', item];
+        prevCat = cat;
+        for (let d = 1; d <= dim; d++) {
+          const iso = isoOf(d);
+          if (!workday(iso) || partial[iso] === item) { row.push('', '', ''); continue; }
+          const f = forced[iso] && forced[iso][item];
+          const note = f || (r() < 0.012 * (CK_W[item] || 1) ? CK_NOTES[item] || '' : '');
+          row.push(note ? '' : 'O', note ? 'O' : '', note || '');
+        }
+        aoa.push(row);
+      });
+      const insp = ['', '점검자', ''];
+      for (let d = 1; d <= dim; d++) insp.push(workday(isoOf(d)) ? (d % 3 ? '보안팀 A' : '보안팀 B') : '', '', '');
+      aoa.push(insp);
+      return { name: `${m}월`, aoa };
+    });
+  }
+
+  const cstr = v => v == null ? '' : String(v).trim();
+  const isoOfUTC = t => t.getUTCFullYear() + '-' + pad(t.getUTCMonth() + 1) + '-' + pad(t.getUTCDate());
+  function mkDate(y, m, d) {
+    if (!y || !m || !d || m < 1 || m > 12 || d < 1 || d > 31) return null;
+    const t = new Date(Date.UTC(y, m - 1, d));
+    return t.getUTCMonth() === m - 1 ? isoOfUTC(t) : null;
+  }
+  function marked(v) {
+    if (v === true) return true;
+    if (typeof v === 'number') return v !== 0;
+    const s = cstr(v);
+    return s !== '' && !/^(x|×|✕|✗|-|n|no|0|false|아니오|해당\s*없음)$/i.test(s);
+  }
+  function ymFromName(name) {
+    let m;
+    if ((m = name.match(/(20\d{2})\s*[.\-_/년]?\s*(\d{1,2})/))) return { y: +m[1], m: +m[2] };
+    if ((m = name.match(/(\d{1,2})\s*월/))) return { y: null, m: +m[1] };
+    if ((m = name.match(/^\s*(\d{1,2})\s*$/))) return { y: null, m: +m[1] };
+    return null;
+  }
+  function headerDate(v, ym, year) {
+    if (v instanceof Date) return isoOfUTC(new Date(v.getTime() + 12 * 3600e3));
+    if (typeof v === 'number') {
+      if (v > 59 && v < 80000) return isoOfUTC(new Date(Date.UTC(1899, 11, 30) + Math.round(v) * 86400e3));
+      if (v >= 1 && v <= 31 && ym) return mkDate(year, ym.m, Math.round(v));
+      return null;
+    }
+    const s = cstr(v);
+    let m;
+    if ((m = s.match(/(20\d{2})\s*[.\-/년]\s*(\d{1,2})\s*[.\-/월]\s*(\d{1,2})/))) return mkDate(+m[1], +m[2], +m[3]);
+    if ((m = s.match(/(\d{1,2})\s*[.\/월]\s*(\d{1,2})/))) return mkDate(year, +m[1], +m[2]);
+    if ((m = s.match(/^(\d{1,2})\s*일?(\s|\(|$)/)) && ym) return mkDate(year, ym.m, +m[1]);
+    return null;
+  }
+  function parseCheckBook(sheets, fileName, fallbackYear) {
+    const fy = (cstr(fileName).match(/(20\d{2})/) || [])[1];
+    const days = new Map(), items = new Map(), warnings = [];
+    let sheetsRead = 0;
+    const dayOf = d => { if (!days.has(d)) days.set(d, { items: [], inspector: '' }); return days.get(d); };
+    sheets.forEach(({ name, aoa }) => {
+      const ym = ymFromName(name);
+      const year = (ym && ym.y) || (fy ? +fy : fallbackYear);
+      const hdr = aoa[CK.dateRow] || [];
+      const blocks = [];
+      for (let c = CK.firstCol; c < hdr.length; c += CK.span) {
+        let d = null;
+        for (let j = 0; j < CK.span && !d; j++) d = headerDate(hdr[c + j], ym, year);
+        if (d) blocks.push({ c, d });
+      }
+      if (!blocks.length) { warnings.push(`'${name}' 시트는 3행에서 날짜를 찾지 못해 건너뛰었어요`); return; }
+      sheetsRead++;
+      let cat = '', empty = 0;
+      for (let r = CK.bodyRow; r < aoa.length && empty < 6; r++) {
+        const row = aoa[r] || [];
+        const b = cstr(row[CK.catCol]), it = cstr(row[CK.itemCol]);
+        if (!b && !it) { empty++; continue; }
+        empty = 0;
+        if (b) cat = b;
+        const label = it || b;
+        if (/점검자|확인자|담당자|서명|결재/.test(label)) {
+          blocks.forEach(k => { const v = [0, 1, 2].map(j => cstr(row[k.c + j])).find(Boolean); if (v) dayOf(k.d).inspector = v; });
+          continue;
+        }
+        if (!it) continue;
+        const key = cat + '|' + it;
+        if (!items.has(key)) items.set(key, { cat, item: it });
+        blocks.forEach(k => {
+          const note = cstr(row[k.c + 2]);
+          const st = marked(row[k.c + 1]) ? '이상' : marked(row[k.c]) ? '정상' : note ? '이상' : '미점검';
+          dayOf(k.d).items.push({ cat, item: it, st, note });
+        });
+      }
+    });
+    return { days, items: [...items.values()], warnings, sheetsRead };
+  }
+  function dayVerdict(day, iso) {
+    const it = day ? day.items : [];
+    const ok = it.filter(x => x.st === '정상').length, bad = it.filter(x => x.st === '이상').length;
+    const none = it.length - ok - bad, w = dow(iso);
+    let kind = 'ok';
+    if (ok + bad === 0) kind = (w === 0 || w === 6) ? 'off' : 'miss';
+    else if (bad) kind = 'bad';
+    else if (none) kind = 'part';
+    return { kind, ok, bad, none, total: it.length };
+  }
+  function buildCheck(parsed, label) {
+    const dates = [...parsed.days.keys()].sort();
+    const status = new Map(dates.map(d => [d, dayVerdict(parsed.days.get(d), d)]));
+    const rec = dates.filter(d => { const k = status.get(d).kind; return k !== 'miss' && k !== 'off'; });
+    return { ...parsed, label, dates, status, rec, first: rec[0], last: rec[rec.length - 1] };
+  }
+  const isRecorded = (C, d) => { const v = C.status.get(d); return !!v && v.ok + v.bad > 0; };
+  function streakAt(C, d) {
+    let n = 0;
+    for (let i = C.rec.length - 1; i >= 0; i--) {
+      const x = C.rec[i];
+      if (x > d) continue;
+      if (C.status.get(x).kind === 'bad') break;
+      n++;
+    }
+    return n;
+  }
+  const CK_SAMPLE = () => buildCheck(parseCheckBook(sampleCheckSheets(), '2026_일일보안점검.xlsx', 2026), '샘플 파일 · 월별 시트 3개 · 점검 항목 14개');
+  let CKD = CK_SAMPLE();
+
+  /* =========================================================
      3. 서식
      ========================================================= */
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -864,7 +1141,28 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
       card: `<div class="ac-title">미조치 ${fmt(M.open)}건</div>
         <div class="ac-rows">${openBySev.map(([s, n]) => `<div class="ac-row"><i style="--c:${SEV_C[s]}"></i>${s}<b>${fmt(n)}</b></div>`).join('')}</div>`
     };
-    return [s1, s2, s3].filter(Boolean);
+    let s4 = null;
+    const cv = CKD.status.get(state.date), cday = CKD.days.get(state.date);
+    if (cv && cv.ok + cv.bad > 0) {
+      const bads = cday.items.filter(x => x.st === '이상');
+      s4 = cv.bad ? {
+        tone: 'warn', kicker: '일일 보안점검',
+        title: `점검 ${cv.total}개 항목 중<br><em>이상 ${cv.bad}건</em>이 나왔어요`,
+        sub: `${esc(bads[0].item)}${bads.length > 1 ? ` 외 ${bads.length - 1}건` : ''}`,
+        sticker: { lbl: '이상', num: String(cv.bad), unit: '건' },
+        card: `<div class="ac-title">이상 항목</div>
+          <div class="ac-rows">${bads.slice(0, 3).map(x => `<div class="ac-row"><i style="--c:var(--sev-crit)"></i>${esc(x.item)}</div>`).join('')}</div>
+          ${cday.inspector ? `<hr><div class="ac-was">점검자 ${esc(cday.inspector)}</div>` : ''}`
+      } : {
+        tone: 'ok', kicker: '일일 보안점검',
+        title: `점검 ${cv.total}개 항목<br><em>모두 정상</em>이에요`,
+        sub: `이상 없이 ${streakAt(CKD, state.date)}일째`,
+        sticker: { lbl: '정상', num: String(cv.ok), unit: '개' },
+        card: `<div class="ac-title">${cv.total}개 항목 점검 완료</div>
+          <div class="ac-sub">${cday.inspector ? '점검자 ' + esc(cday.inspector) : ''}</div>`
+      };
+    }
+    return [s1, s4, s2, s3].filter(Boolean);
   }
 
   let SLIDES = [];
@@ -1092,6 +1390,126 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
     $('#footNote').textContent = `샘플 데이터 ${DATES.length}일치 · ${md(DATES[0])} ~ ${md(DATES[DATES.length - 1])} · 화면의 숫자는 실제 탐지가 아니에요`;
   }
 
+  // ---- 일일 보안점검 ----
+  const ckState = { date: END, month: END.slice(0, 7) };
+  function syncCheckDate(d) {
+    const C = CKD;
+    const pick = isRecorded(C, d) || (C.dates.includes(d) && d <= C.last) ? d : C.last;
+    if (pick) { ckState.date = pick; ckState.month = pick.slice(0, 7); }
+  }
+  const CK_MARK = { ok: ['✓', '정상'], bad: ['!', '이상'], part: ['△', '일부'], miss: ['–', '기록 없음'], off: ['', ''], future: ['', ''] };
+  function renderCheck() {
+    const C = CKD;
+    $('#ckSrc').textContent = C.label;
+    if (!C.last) { $('#cal').innerHTML = '<p class="ck-empty">읽을 수 있는 점검 기록이 없어요.</p>'; return; }
+    const [y, m] = ckState.month.split('-').map(Number);
+    const months = [...new Set(C.rec.map(d => d.slice(0, 7)))].sort();
+    const mi = months.indexOf(ckState.month);
+    $('#calMonth').textContent = `${y}년 ${m}월`;
+    $('#calPrev').disabled = mi <= 0;
+    $('#calNext').disabled = mi < 0 || mi >= months.length - 1;
+
+    const dim = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    const isoOf = d => `${y}-${pad(m)}-${pad(d)}`;
+    const mdays = Array.from({ length: dim }, (_, i) => isoOf(i + 1));
+    const vs = mdays.map(d => C.status.get(d) || dayVerdict(null, d));
+    const work = mdays.filter((d, i) => d <= C.last && vs[i].kind !== 'off');
+    const checked = mdays.filter((d, i) => vs[i].ok + vs[i].bad > 0).length;
+    const badDays = vs.filter(v => v.kind === 'bad').length;
+    const badItems = vs.reduce((a, v) => a + v.bad, 0);
+    $('#ckStats').innerHTML = [
+      ['점검한 날', checked, `/${work.length}일`],
+      ['이상 나온 날', badDays, '일'],
+      ['이상 항목', badItems, '건'],
+      ['이상 없이', streakAt(C, ckState.date), '일째'],
+    ].map(([l, v, u]) => `<div class="ck-stat"><span>${l}</span><b class="num">${v}<small>${u}</small></b></div>`).join('');
+
+    let cal = WD.map((w, i) => `<span class="wd${i === 0 ? ' sun' : ''}">${w}</span>`).join('');
+    const lead = dow(isoOf(1));
+    for (let i = 0; i < lead; i++) cal += '<span class="cd blank" aria-hidden="true"></span>';
+    mdays.forEach((d, i) => {
+      const v = vs[i];
+      const kind = (d > C.last && (v.kind === 'miss' || v.kind === 'off')) ? 'future' : v.kind;
+      const [sym, txt] = CK_MARK[kind];
+      const t = kind === 'bad' ? `이상 ${v.bad}` : txt;
+      const live = kind !== 'off' && kind !== 'future';
+      const desc = kind === 'bad' ? `이상 ${v.bad}건` : kind === 'part' ? `미점검 ${v.none}건` : txt || (kind === 'future' ? '아직 기록 전' : '휴무');
+      cal += live
+        ? `<button type="button" class="cd ${kind}" data-ck="${d}" aria-pressed="${d === ckState.date}" aria-label="${mdw(d)} ${desc}"><span class="n">${i + 1}</span><span class="m"><span aria-hidden="true">${sym}</span><span class="t">${t}</span></span></button>`
+        : `<span class="cd ${kind}" aria-label="${mdw(d)} ${desc}"><span class="n">${i + 1}</span></span>`;
+    });
+    $('#cal').innerHTML = cal;
+
+    // 선택한 날 결과
+    const sel = ckState.date, day = C.days.get(sel), v = C.status.get(sel) || dayVerdict(null, sel);
+    const vk = v.kind === 'bad' ? 'bad' : v.kind === 'ok' ? 'ok' : v.kind === 'part' ? 'part' : 'none';
+    const vb = { bad: `이상 ${v.bad}건`, ok: '모두 정상', part: `미점검 ${v.none}건`, none: '점검 기록이 없어요' }[vk];
+    const vsTxt = v.total ? `${v.total}개 항목 · 정상 ${v.ok} · 이상 ${v.bad}${v.none ? ` · 미점검 ${v.none}` : ''}` : '이날 시트에 체크된 칸이 없어요';
+    let list = '', lastCat = null;
+    (day ? day.items : []).forEach(x => {
+      if (x.cat !== lastCat) { list += `<li class="cat">${esc(x.cat || '구분 없음')}</li>`; lastCat = x.cat; }
+      const k = x.st === '이상' ? 'bad' : x.st === '정상' ? 'ok' : 'none';
+      list += `<li class="ck-row ${k}"><span class="mk" aria-hidden="true">${k === 'bad' ? '!' : k === 'ok' ? '✓' : ''}</span><div><span class="it">${esc(x.item)}</span><span class="sr-only"> ${x.st}</span>${x.note ? `<p class="ck-memo">${esc(x.note)}</p>` : ''}</div></li>`;
+    });
+    $('#ckDay').innerHTML = `
+      <div class="ck-day-top"><div class="t-title">점검 결과<span>${mdw(sel)}</span></div>${day && day.inspector ? `<span class="ck-insp">점검자 ${esc(day.inspector)}</span>` : ''}</div>
+      <div class="ck-verdict ${vk}">${vk === 'bad' ? ICONS.siren : vk === 'ok' ? ICONS.shield : ICONS.hourglass}<div><div class="vb">${vb}</div><div class="vs">${vsTxt}</div></div></div>
+      <ul class="ck-list">${list}</ul>`;
+
+    // 자주 이상이 나온 항목
+    const freq = new Map();
+    C.rec.forEach(d => C.days.get(d).items.forEach(x => {
+      if (x.st !== '이상') return;
+      const k = x.cat + '|' + x.item, f = freq.get(k) || { cat: x.cat, item: x.item, n: 0, last: '' };
+      f.n++; if (d > f.last) f.last = d; freq.set(k, f);
+    }));
+    const top = [...freq.values()].sort((a, b) => b.n - a.n || b.last.localeCompare(a.last)).slice(0, 5);
+    const max = Math.max(1, ...top.map(f => f.n));
+    $('#ckFreq').innerHTML = `<div class="t-title">자주 이상이 나온 항목<span>${md(C.first)} ~ ${md(C.last)} · 기록 ${C.rec.length}일</span></div>
+      <div style="margin-top:8px">${top.map(f => `<div class="freq-row"><div class="fn"><span class="chip">${esc(f.cat)}</span> ${esc(f.item)}</div><div class="fm" aria-hidden="true"><i style="width:${f.n / max * 100}%"></i></div><div class="fc">${f.n}회<small>최근 ${md(f.last)}</small></div></div>`).join('') || '<p class="ck-empty">이상이 나온 항목이 없어요.</p>'}</div>`;
+  }
+  function setCkNote(html) { $('#ckNote').innerHTML = html; }
+  const CK_NOTE_DEFAULT = '<b>읽는 위치</b> 월별 시트 · 3행 D열부터 날짜 · 하루 3열(정상 · 이상 · 비고) · B열 구분 · C열 점검 항목. 내 엑셀로 확인하면 파일은 이 브라우저 안에서만 읽고 어디로도 보내지 않아요.';
+
+  let xlsxReady = null;
+  function loadXlsx() {
+    if (window.XLSX) return Promise.resolve(window.XLSX);
+    if (!xlsxReady) xlsxReady = new Promise((res, rej) => {
+      const s = document.createElement('script');
+      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+      s.onload = () => res(window.XLSX);
+      s.onerror = () => { xlsxReady = null; rej(new Error('엑셀 읽기 도구를 불러오지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.')); };
+      document.head.appendChild(s);
+    });
+    return xlsxReady;
+  }
+  async function readCheckFile(file) {
+    if (!file) return;
+    setCkNote(`<b>${esc(file.name)}</b> 읽는 중…`);
+    try {
+      const X = await loadXlsx();
+      const wb = X.read(await file.arrayBuffer(), { type: 'array' });
+      const sheets = wb.SheetNames.map(name => {
+        const ws = wb.Sheets[name];
+        if (!ws || !ws['!ref']) return { name, aoa: [] };
+        const rg = X.utils.decode_range(ws['!ref']);
+        rg.s.r = 0; rg.s.c = 0;
+        return { name, aoa: X.utils.sheet_to_json(ws, { header: 1, raw: true, defval: '', blankrows: true, range: rg }) };
+      });
+      const parsed = parseCheckBook(sheets, file.name, +state.date.slice(0, 4));
+      const C = buildCheck(parsed, `${file.name} · 시트 ${parsed.sheetsRead}개 · 점검 항목 ${parsed.items.length}개`);
+      if (!C.last) throw new Error('3행 D열부터 날짜가 있고 정상·이상 칸이 체크된 시트를 찾지 못했어요. 시트 모양을 확인해 주세요.');
+      CKD = C;
+      syncCheckDate(state.date);
+      $('#ckReset').hidden = false;
+      renderCheck(); renderHero(false);
+      setCkNote(`<b>${esc(file.name)}</b> 파일을 읽었어요 ·${ymdw(C.first)} ~ ${ymdw(C.last)} · 기록 ${C.rec.length}일` +
+        (parsed.warnings.length ? `<br><span class="warn">${parsed.warnings.map(esc).join('<br>')}</span>` : ''));
+    } catch (e) {
+      setCkNote(`<span class="warn">${esc(e.message || e)}</span>`);
+    }
+  }
+
   // ---- 시트 ----
   function openRaw() {
     const rs = M.rs.slice().sort((a, b) => b.count - a.count);
@@ -1120,12 +1538,13 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
   function renderAll() {
     M = model(state.date);
     renderHeader(); renderHero(false); renderPanel(); renderTiles();
-    renderChart(); renderSources(); renderRanking(); renderNotice(); renderBottom(); renderFoot();
+    renderChart(); renderSources(); renderRanking(); renderCheck(); renderNotice(); renderBottom(); renderFoot();
   }
   function setDate(d, opt = {}) {
     if (!BY_DATE.has(d)) return;
     const idx = opt.keepFocus && document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.i : null;
     state.date = d; state.slide = 0;
+    syncCheckDate(d);
     renderAll();
     if (idx != null) {
       const ds = lastN(state.date, state.range);
@@ -1183,9 +1602,43 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
   });
   document.querySelectorAll('dialog.sheet').forEach(dl => dl.addEventListener('click', e => { if (e.target === dl) dl.close(); }));
 
+  // 일일 보안점검: 달력, 파일
+  $('#cal').addEventListener('click', e => {
+    const b = e.target.closest('[data-ck]');
+    if (!b) return;
+    const d = b.dataset.ck;
+    if (BY_DATE.has(d)) setDate(d);
+    else { ckState.date = d; ckState.month = d.slice(0, 7); renderCheck(); }
+    const again = $(`#cal [data-ck="${d}"]`);
+    if (again) again.focus({ preventScroll: true });
+  });
+  const shiftMonth = k => {
+    const months = [...new Set(CKD.rec.map(d => d.slice(0, 7)))].sort();
+    const next = months[months.indexOf(ckState.month) + k];
+    if (!next) return;
+    ckState.month = next;
+    const inMonth = CKD.rec.filter(d => d.startsWith(next));
+    ckState.date = k < 0 ? inMonth[inMonth.length - 1] : inMonth[0];
+    renderCheck();
+  };
+  $('#calPrev').addEventListener('click', () => shiftMonth(-1));
+  $('#calNext').addEventListener('click', () => shiftMonth(1));
+  const fileIn = $('#ckFile'), ckCard = $('#ckCard');
+  $('#ckPick').addEventListener('click', () => fileIn.click());
+  fileIn.addEventListener('change', () => { readCheckFile(fileIn.files[0]); fileIn.value = ''; });
+  ckCard.addEventListener('dragover', e => { if (e.dataTransfer && [...e.dataTransfer.types].includes('Files')) { e.preventDefault(); ckCard.classList.add('drag'); } });
+  ckCard.addEventListener('dragleave', e => { if (!ckCard.contains(e.relatedTarget)) ckCard.classList.remove('drag'); });
+  ckCard.addEventListener('drop', e => { e.preventDefault(); ckCard.classList.remove('drag'); readCheckFile(e.dataTransfer.files[0]); });
+  $('#ckReset').addEventListener('click', () => {
+    CKD = CK_SAMPLE(); syncCheckDate(state.date); $('#ckReset').hidden = true;
+    renderCheck(); renderHero(false); setCkNote(CK_NOTE_DEFAULT);
+  });
+
   let rt = null;
   window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { renderChart(); updateRankNav(); }, 120); });
 
+  syncCheckDate(state.date);
+  setCkNote(CK_NOTE_DEFAULT);
   renderAll();
   schedule();
 })();
