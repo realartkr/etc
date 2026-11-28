@@ -1,0 +1,88 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/sp/v2/row-formatting.schema.json",
+  "hideSelection": true,
+  "hideColumnHeader": true,
+  "rowFormatter": {
+    "elmType": "div",
+    "style": {
+      "box-sizing": "border-box",
+      "width": "100%",
+      "display": "flex",
+      "flex-wrap": "wrap",
+      "align-items": "center",
+      "justify-content": "space-between",
+      "padding": "36px 44px",
+      "margin-bottom": "8px",
+      "border-radius": "32px",
+      "background-color": "=if([$Verdict] == '이상', '#ffecec', if([$Verdict] == '정상', '#e8fbe4', if([$Verdict] == '일부 미점검', '#fff6d6', '#f5f6f8')))"
+    },
+    "children": [
+      {
+        "elmType": "div",
+        "style": { "padding-right": "24px" },
+        "children": [
+          {
+            "elmType": "div",
+            "txtContent": "=[$DateLabel] + ' 기준 · 일일 보안점검'",
+            "style": { "font-size": "16px", "color": "#24262b", "text-decoration": "underline" }
+          },
+          {
+            "elmType": "div",
+            "style": { "font-size": "32px", "font-weight": "700", "color": "#24262b", "margin-top": "14px", "line-height": "1.35" },
+            "children": [
+              {
+                "elmType": "span",
+                "txtContent": "=if([$Verdict] == '기록 없음', '점검 기록이 없어요', '점검 ' + [$TotalCount] + '개 항목 중 ')"
+              },
+              {
+                "elmType": "span",
+                "txtContent": "=if([$Verdict] == '이상', '이상 ' + [$BadCount] + '건', if([$Verdict] == '정상', '모두 정상', if([$Verdict] == '일부 미점검', '미점검 ' + [$NoneCount] + '건', '')))",
+                "style": { "color": "=if([$Verdict] == '이상', '#ef1922', if([$Verdict] == '정상', '#1ea51e', '#b07800'))" }
+              }
+            ]
+          },
+          {
+            "elmType": "div",
+            "txtContent": "='정상 ' + [$OkCount] + ' · 이상 ' + [$BadCount] + ' · 미점검 ' + [$NoneCount] + if([$Inspector] == '', '', ' · 점검자 ' + [$Inspector])",
+            "style": { "font-size": "15px", "color": "#555a62", "margin-top": "12px" }
+          },
+          {
+            "elmType": "div",
+            "txtContent": "=if([$BadItems] == '', '', '이상 항목: ' + [$BadItems])",
+            "style": { "font-size": "15px", "font-weight": "600", "color": "#c40f18", "margin-top": "6px" }
+          }
+        ]
+      },
+      {
+        "elmType": "div",
+        "style": {
+          "min-width": "112px",
+          "padding": "10px 22px 8px",
+          "margin": "12px 12px 12px 0",
+          "border-radius": "20px",
+          "text-align": "center",
+          "color": "#ffffff",
+          "box-shadow": "0 0 0 5px #ffffff, 8px 10px 0 5px rgba(0,0,0,0.14)",
+          "background-color": "=if([$Verdict] == '이상', '#fe2e36', if([$Verdict] == '정상', '#2bc02b', if([$Verdict] == '일부 미점검', '#ffb400', '#a8acb2')))"
+        },
+        "children": [
+          {
+            "elmType": "div",
+            "txtContent": "=if([$Verdict] == '정상', '정상', if([$Verdict] == '일부 미점검', '미점검', if([$Verdict] == '기록 없음', '기록', '이상')))",
+            "style": { "font-size": "14px", "font-weight": "800", "text-align": "left" }
+          },
+          {
+            "elmType": "div",
+            "txtContent": "=if([$Verdict] == '정상', [$OkCount], if([$Verdict] == '일부 미점검', [$NoneCount], if([$Verdict] == '기록 없음', '-', [$BadCount])))",
+            "style": { "font-size": "64px", "font-weight": "800", "line-height": "1" }
+          },
+          {
+            "elmType": "div",
+            "txtContent": "=if([$Verdict] == '정상', '개', '건')",
+            "style": { "font-size": "14px", "font-weight": "800", "text-align": "right" }
+          }
+        ]
+      }
+    ]
+  }
+}

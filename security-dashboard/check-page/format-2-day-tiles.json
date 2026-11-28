@@ -1,0 +1,32 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/sp/v2/tile-formatting.schema.json",
+  "height": 96,
+  "width": 132,
+  "hideSelection": true,
+  "fillHorizontally": true,
+  "formatter": {
+    "elmType": "div",
+    "style": {
+      "box-sizing": "border-box",
+      "width": "124px",
+      "height": "88px",
+      "margin": "4px",
+      "padding": "10px 12px",
+      "border-radius": "14px",
+      "display": "flex",
+      "flex-direction": "column",
+      "justify-content": "space-between",
+      "border": "=if([$Verdict] == '기록 없음', '1px dashed #a8acb2', '1px solid transparent')",
+      "background-color": "=if([$Verdict] == '이상', '#ffe8e9', if([$Verdict] == '정상', '#dcfce7', if([$Verdict] == '일부 미점검', '#fef9c3', '#ffffff')))",
+      "color": "=if([$Verdict] == '이상', '#c40f18', if([$Verdict] == '정상', '#11713a', if([$Verdict] == '일부 미점검', '#7a5600', '#70747b')))"
+    },
+    "children": [
+      { "elmType": "div", "txtContent": "[$DateLabel]", "style": { "font-size": "14px", "font-weight": "700" } },
+      {
+        "elmType": "div",
+        "txtContent": "=if([$Verdict] == '이상', '! 이상 ' + [$BadCount], if([$Verdict] == '정상', '✓ 정상', if([$Verdict] == '일부 미점검', '△ 미점검 ' + [$NoneCount], '– 기록 없음')))",
+        "style": { "font-size": "13px", "font-weight": "700" }
+      }
+    ]
+  }
+}
